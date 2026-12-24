@@ -28,6 +28,10 @@ venv/
 *.pem
 *.p12
 *.pfx
+*.cer
+*.mobileprovision
+*.keychain-db
+*.p8
 *.bundle
 
 # Python, packaging and tests
@@ -36,6 +40,8 @@ __pycache__/
 *.egg-info/
 build/
 dist/
+/*.spec
+.pyinstaller/
 .pytest_cache/
 .cache/
 .coverage

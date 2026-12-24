@@ -1,46 +1,45 @@
-# NTC LUT Generator
+# <img src="tools/portable/icon.svg" width="44" alt=""> NTC LUT Generator
 
-[Download v1.0.0](https://github.com/franciscoiglesis/ntc-lut-generator/releases/tag/v1.0.0) · [User guide](docs/usage.md) · [Equations](docs/mathematics.md) · [CI](https://github.com/franciscoiglesis/ntc-lut-generator/actions/workflows/ci.yml) · [Apache 2.0](LICENSE)
+Turn an NTC thermistor datasheet or a set of resistance measurements into a **temperature → ADC count** lookup table. Inspect the useful ADC range, spot indistinguishable temperatures, and export a **C header**, **Python module** or **CSV** for your project.
 
-Generate **temperature → ADC count** lookup tables for NTC thermistors. Start with a datasheet or measured resistances, check how much of the ADC range your divider uses, then export a **C header**, **Python module** or **CSV**.
+[User guide](docs/usage.md) · [Equations](docs/mathematics.md) · [Release notes](https://github.com/franciscoiglesis/ntc-lut-generator/releases/tag/v1.1.0) · [Apache 2.0](LICENSE)
 
-Use the interactive terminal app to compare resistor values, or run the same calculation from a build script. The generated C header needs no Python runtime on the device.
+## Download v1.1.0
 
-![NTC LUT Generator showing a 13-bit divider, a table of 20 temperatures and the least sensitive interval at 80–85 °C](docs/terminal.png)
+Choose one portable download. Python and the app's dependencies are included. You can move the app or remove it without an installer.
 
-## Install and run
+| System | Download | Start |
+| --- | --- | --- |
+| Windows x64 | [Windows EXE][windows] | Double-click the executable. |
+| Linux x86-64 | [Linux ELF][linux] | Give it execute permission, then run it in a terminal. |
+| Linux ARM64 | [Linux ELF for ARM][linux-arm] | Use this build on a 64-bit ARM system. |
+| Mac with Apple silicon | [macOS ZIP][mac-arm] | Unzip and open **NTC LUT Generator.app**. |
+| Mac with Intel processor | [macOS ZIP for Intel][mac-intel] | Unzip and open **NTC LUT Generator.app**. |
 
-Use **Python 3.11 or newer** on Linux, macOS or Windows. In an activated virtual environment, install the wheel directly from GitHub Releases.
+[windows]: https://github.com/franciscoiglesis/ntc-lut-generator/releases/download/v1.1.0/ntc-lut-1.1.0-windows-x64.exe
+[linux]: https://github.com/franciscoiglesis/ntc-lut-generator/releases/download/v1.1.0/ntc-lut-1.1.0-linux-x86_64
+[linux-arm]: https://github.com/franciscoiglesis/ntc-lut-generator/releases/download/v1.1.0/ntc-lut-1.1.0-linux-arm64
+[mac-arm]: https://github.com/franciscoiglesis/ntc-lut-generator/releases/download/v1.1.0/ntc-lut-1.1.0-macos-arm64.zip
+[mac-intel]: https://github.com/franciscoiglesis/ntc-lut-generator/releases/download/v1.1.0/ntc-lut-1.1.0-macos-x86_64.zip
+
+**Linux** requires glibc 2.28 or newer, zlib and a temporary directory that permits execution. No FUSE mount is needed. Run `uname -m` to check the CPU. For example, on x86-64 run these commands in the download directory.
 
 ```sh
-python -m pip install https://github.com/franciscoiglesis/ntc-lut-generator/releases/download/v1.0.0/ntc_lut_generator-1.0.0-py3-none-any.whl
-ntc-lut
+chmod +x ntc-lut-1.1.0-linux-x86_64
+./ntc-lut-1.1.0-linux-x86_64
 ```
 
-<details>
-<summary>Set up a virtual environment or install from source</summary>
+**Windows and macOS** may warn or block the first launch. The EXE is unsigned and the Mac app has an ad hoc signature without Apple notarization. [Check the SHA-256 digest and platform requirements](docs/usage.md#portable-downloads) before opening a download.
 
-On Linux and macOS, run
+## Try the example
 
-```sh
-python3 -m venv .venv
-source .venv/bin/activate
-```
+The terminal opens with a 10 kΩ thermistor, two datasheet beta values and a 13-bit ADC. Change a parameter and press **F2** to recalculate. Press **F3** to preview and save the table in Documents or another folder. **F5** switches panels on small screens. **Ctrl+Q** exits.
 
-On Windows in PowerShell, run
-
-```powershell
-py -m venv .venv
-.\\.venv\\Scripts\\Activate.ps1
-```
-
-To install from a checkout or unpacked source archive, run `python -m pip install .` from its root. You can also start the app with `python -m ntc_lut`.
-
-</details>
-
-The app opens with a working example. Edit the thermistor, divider and temperature range, press **F2** to generate, then **F3** to export. On narrow terminals, **F5** switches panels. Press **F1** for help.
+![NTC LUT Generator showing 20 temperatures, 68.32% ADC utilization and the least sensitive interval at 80–85 °C](docs/terminal.png)
 
 ## From a datasheet to a C header
+
+For automation, replace `ntc-lut` in the examples with the [path to your downloaded program](docs/usage.md#portable-downloads). Use the same program for the interactive view and scripts.
 
 Suppose you have a 10 kΩ NTC with β = 3950 K, a 10 kΩ fixed resistor and a 12-bit ADC. First match the divider to your circuit.
 
@@ -95,6 +94,10 @@ This produces 20 rows from −10 to 85 °C. The counts span 1556 to 7152, or **6
 - **Sensitivity** measures counts per degree over each step. The example changes by 26.6 counts/°C near 85 °C and 78.2 counts/°C near 15 °C. A small fit residual alone does not establish measurement accuracy.
 
 The model assumes an ideal divider powered from the ADC reference. Verify your circuit across its operating range. See [calculation limits](docs/mathematics.md) for the effects left out of the model.
+
+## Build from source
+
+For development, use Python 3.11 or newer in an activated virtual environment. Run `python -m pip install -e ".[dev]"` at the repository root, then `ntc-lut` or `python -m ntc_lut`. See [the build and release guide](docs/architecture.md#portable-builds) for native packaging.
 
 ## More information
 

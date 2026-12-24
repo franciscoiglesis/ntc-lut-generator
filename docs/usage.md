@@ -1,5 +1,42 @@
 # Using NTC LUT Generator
 
+## Portable downloads
+
+Use the [release page](https://github.com/franciscoiglesis/ntc-lut-generator/releases/latest) to download the executable or ZIP for your CPU and the matching `SHA256SUMS`. Compare the digest of the original download with the line for its exact filename. Stop if they differ. A matching checksum detects damage or a mismatched file. It does not certify the publisher.
+
+| System | Example checksum command |
+| --- | --- |
+| Windows PowerShell | `Get-FileHash .\ntc-lut-1.1.0-windows-x64.exe -Algorithm SHA256` |
+| Linux | `sha256sum ntc-lut-1.1.0-linux-x86_64` |
+| macOS | `shasum -a 256 ntc-lut-1.1.0-macos-arm64.zip` |
+
+The app never changes the system PATH. Use the following paths in place of `ntc-lut` in the examples below, or choose a shorter filename on Windows and Linux.
+
+**Windows x64** opens a console when launched from Explorer. In PowerShell, use the executable directly.
+
+```powershell
+.\ntc-lut-1.1.0-windows-x64.exe generate --beta 3950 --format csv
+```
+
+The executable has no Authenticode certificate. [Microsoft SmartScreen](https://learn.microsoft.com/windows/apps/package-and-deploy/smartscreen-reputation) or local policy may warn or block it. Follow your organization's policy.
+
+**Linux** uses a single ELF with a bundled Python runtime. It dynamically links to the host glibc (2.28 or newer) and zlib. This release targets glibc distributions. It needs a writable temporary directory where libraries can be loaded. On a system with a `noexec` temporary filesystem, set `TMPDIR` to a private directory on an executable filesystem before running the program.
+
+```sh
+chmod +x ntc-lut-1.1.0-linux-arm64
+./ntc-lut-1.1.0-linux-arm64 generate --beta 3950 --format csv
+```
+
+Use the x86_64 download on Intel or AMD. When a file manager runs the ELF without a terminal, the app tries a compatible desktop terminal. Some file managers disable executable launches. Running the command above from your own terminal is the reliable fallback.
+
+**macOS** opens Terminal.app when launched from Finder. Keep the app bundle intact. The app is signed ad hoc and has not been notarized. Review [Apple's guidance on downloaded apps](https://support.apple.com/en-us/102445) if Gatekeeper blocks it. From the folder containing the unzipped app, run the embedded CLI directly.
+
+```sh
+"./NTC LUT Generator.app/Contents/MacOS/ntc-lut" generate --beta 3950 --format csv
+```
+
+The portable builds also accept `--licenses` to print bundled notices and `--self-test` to exercise the interface and sample calculation without opening a window or saving a table. Use `--version` to identify the build when reporting a problem.
+
 ## Terminal workflow
 
 Run `ntc-lut` in a terminal. Choose a thermistor model, enter the data and

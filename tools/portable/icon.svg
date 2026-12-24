@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 128 128">
+  <title>NTC LUT Generator</title>
+  <defs>
+    <linearGradient id="case" x2=".35" y2="1">
+      <stop stop-color="#27405b"/>
+      <stop offset="1" stop-color="#101722"/>
+    </linearGradient>
+    <linearGradient id="trace" x1="0" y1="1" x2=".8" y2="0">
+      <stop stop-color="#2db7b4"/>
+      <stop offset="1" stop-color="#85ffe1"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#case)"/>
+  <path d="M17 64H35 M93 64H111 M35 49H93V79H35Z" stroke="#e2f1ff" stroke-width="7"
+        fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M21 101H41L87 27" stroke="#142538" stroke-width="14" fill="none"/>
+  <path d="M21 101H41L87 27" stroke="url(#trace)" stroke-width="8" fill="none"
+        stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M30 31H44M58 22V36Q58 41 64 40M53 28H64" fill="none" stroke="#74edd6"
+        stroke-linecap="round" stroke-width="4.5"/>
+  <path d="M72 102H82V96H92V90H102" fill="none" stroke="#74edd6"
+        stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

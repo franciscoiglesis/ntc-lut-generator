@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.1.0 — 2026-12-24
+
+Download one portable app for your system. Python is included. The calculation, command-line options and export formats are unchanged.
+
+- **Windows x64** — Open the EXE or run it in PowerShell. The executable is unsigned.
+- **Linux x86-64 and ARM64** — Run `chmod +x` on the downloaded file, then run it from a terminal. Requires glibc 2.28+, zlib and an executable temporary directory.
+- **macOS Apple silicon and Intel** — Unzip and open the app to launch Terminal. The app is signed ad hoc without Apple notarization.
+
+The downloads include a new thermistor icon on Windows and macOS, version metadata, `--licenses` and an offline `--self-test`. Compare your download with `SHA256SUMS` before opening it. See the [download guide](https://github.com/franciscoiglesis/ntc-lut-generator/blob/v1.1.0/docs/usage.md#portable-downloads) for commands, security prompts and troubleshooting.
+
 ## 1.0.0 — 2026-12-24
 
 First public release of NTC LUT Generator.

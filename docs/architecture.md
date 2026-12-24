@@ -39,10 +39,23 @@ Keep numerical functions independent of the UI and file system. Test changes
 against physical invariants and small end-to-end examples. See the
 [calculation notes](mathematics.md) for numerical assumptions.
 
+## Portable builds
+
+The terminal program remains the single entry point for interactive and batch use. The packaging wrapper handles desktop startup, license output and a headless interface check. It delegates normal commands to the existing CLI. The macOS bundle launches the same console executable in Terminal through a small native Swift helper.
+
+The release workflow builds with CPython 3.13.18, uv 0.14.0 and the pinned portable requirements. From a checkout on the target CPU, run the following command with uv installed. On macOS, install Xcode command line tools for Swift and signing.
+
+```sh
+uv run --no-project --isolated --managed-python --python 3.13.18 --with-requirements tools/portable/requirements.txt --with . python tools/portable/build.py
+```
+
+The result is in `dist/portable/`. Run `python tools/portable/verify.py PATH_TO_DOWNLOAD` on the target OS. The check copies or unpacks the actual download outside the checkout, removes Python from the child's PATH and exercises the CLI, interactive workbench and exports. For Linux releases, use the workflow's native manylinux_2_28 containers to avoid inheriting a newer glibc requirement from a developer workstation.
+
+The PyInstaller specification includes the Textual stylesheet, lazy widgets, package version and third-party notices. It excludes local installer records and optional graphics modules. One-file builds extract libraries to a temporary directory at launch. Windows version resources and the Mac property list use the version from `pyproject.toml`. Both icon formats come from the same SVG.
+
 ## Release checks
 
-Build the wheel and source archive from a clean checkout. Install each
-in a fresh environment and verify the CLI, terminal styles and exports.
-Compile an example header, check the license and review archive contents.
-Tag the commit that passed CI. Publish both packages and their SHA-256
-checksums on GitHub Releases, then verify the downloaded artifacts.
+1. Update the project version, changelog, download links and screenshot. Build the wheel and source archive, inspect their contents and test each one in a clean environment. Compile a generated C header.
+2. Push the commit, run **Portable release** manually and check all five native builds. Manual runs only produce workflow artifacts. Check the desktop launch on available systems.
+3. Tag the tested commit with `vX.Y.Z` and push the tag. The workflow validates the tag, reruns CI, rebuilds the five downloads and creates a draft only after all checks pass.
+4. The publication job downloads the draft, compares the SHA-256 manifest and verifies each asset before marking the release as latest. Check the public links and the downloaded checksums again. Investigate a failed draft before retrying. Keep the Python packages as development artifacts.
