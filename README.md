@@ -29,7 +29,7 @@ chmod +x ntc-lut-1.1.0-linux-x86_64
 ./ntc-lut-1.1.0-linux-x86_64
 ```
 
-**Windows and macOS** may warn or block the first launch. The EXE is unsigned and the Mac app has an ad hoc signature without Apple notarization. [Check the SHA-256 digest and platform requirements](docs/usage.md#portable-downloads) before opening a download.
+**Windows and macOS** may warn or block the first launch. The EXE is unsigned and the Mac app targets macOS 15 or later with an ad hoc signature without Apple notarization. [Check the SHA-256 digest and platform requirements](docs/usage.md#portable-downloads) before opening a download.
 
 ## Try the example
 

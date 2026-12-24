@@ -29,7 +29,7 @@ chmod +x ntc-lut-1.1.0-linux-arm64
 
 Use the x86_64 download on Intel or AMD. When a file manager runs the ELF without a terminal, the app tries a compatible desktop terminal. Some file managers disable executable launches. Running the command above from your own terminal is the reliable fallback.
 
-**macOS** opens Terminal.app when launched from Finder. Keep the app bundle intact. The app is signed ad hoc and has not been notarized. Review [Apple's guidance on downloaded apps](https://support.apple.com/en-us/102445) if Gatekeeper blocks it. From the folder containing the unzipped app, run the embedded CLI directly.
+**macOS 15 or later** opens Terminal.app when launched from Finder. Keep the app bundle intact. The app is signed ad hoc and has not been notarized. Review [Apple's guidance on downloaded apps](https://support.apple.com/en-us/102445) if Gatekeeper blocks it. From the folder containing the unzipped app, run the embedded CLI directly.
 
 ```sh
 "./NTC LUT Generator.app/Contents/MacOS/ntc-lut" generate --beta 3950 --format csv

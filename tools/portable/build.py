@@ -88,7 +88,10 @@ def mac_app(binary: Path, archive: Path) -> None:
     }
     (contents / "Info.plist").write_bytes(plistlib.dumps(info))
     cli = binary.rename(programs / "ntc-lut")
-    subprocess.run(["xcrun", "swiftc", HERE / "launcher.swift", "-o", programs / "Launcher"], check=True)
+    # Keep the launcher deployment target independent of the hosted runner's OS.
+    target = f"{platform.machine()}-apple-macosx15.0"
+    subprocess.run(["xcrun", "swiftc", "-target", target, HERE / "launcher.swift",
+                    "-o", programs / "Launcher"], check=True)
     for item in (cli, app):
         subprocess.run(["codesign", "--force", "--sign", "-", item], check=True)
     subprocess.run(["codesign", "--verify", "--deep", "--strict", app], check=True)
