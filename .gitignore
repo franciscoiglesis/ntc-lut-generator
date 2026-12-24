@@ -1,0 +1,64 @@
+# Local agent instructions and settings
+AGENTS.md
+AGENTS.override.md
+CLAUDE.md
+GEMINI.md
+.aider*
+.agents/
+.codex/
+.claude/
+.cursor/
+.cursorrules
+.gemini/
+.continue/
+.assistant/
+.copilot/
+.windsurf/
+.github/copilot-instructions.md
+
+# Credentials and environments
+.aws/
+.env
+.env.*
+!.env.example
+.venv/
+.venv-*/
+venv/
+*.key
+*.pem
+*.p12
+*.pfx
+*.bundle
+
+# Python, packaging and tests
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.cache/
+.coverage
+.coverage.*
+.tox/
+.nox/
+htmlcov/
+.ruff_cache/
+.mypy_cache/
+*.log
+
+# Example exports at the checkout root
+/thermistor.h
+/thermistor.py
+/thermistor.csv
+/probe.h
+/probe.py
+/probe.csv
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+*~

@@ -1,0 +1,61 @@
+Screen {
+    background: #101722;
+    color: #d9e5f2;
+}
+#mast {
+    background: #23344a;
+    height: 3;
+    align-vertical: middle;
+}
+#brand { width: 1fr; text-style: bold; color: #74edd6; }
+#version { width: auto; color: #b5cbe4; }
+#workspace { height: 1fr; }
+#editor { width: 43; padding: 0 1; background: #172334; }
+#editor.wide { width: 1fr; }
+Configuration { height: 1fr; scrollbar-size: 1 1; }
+.group { height: auto; overflow: hidden; }
+.section { color: #63dfcc; text-style: bold; margin: 1 0; }
+.hint { color: #9cb3cf; margin-top: 1; }
+.field, Point, .range { height: 1; margin-bottom: 1; }
+.field Label { width: 15; }
+Input, Select, SelectCurrent { width: 1fr; background: #283b52; color: #ecf3ff; border: none; }
+Input:focus, Select:focus SelectCurrent { background: #38516e; }
+Input.invalid { background: #843848; }
+#model { margin-bottom: 1; }
+Point Input, .range Input { margin-right: 1; }
+Button { min-width: 0; background: #2d425d; color: #e6effc; }
+Button.remove { width: 3; }
+#add { width: 100%; color: #a1d4ff; }
+.buttons { height: 3; align-vertical: middle; }
+.buttons Button { width: 1fr; margin-right: 1; }
+Button.-primary { background: #176f67; color: #ffffff; }
+Button:hover, Button:focus { background: #385879; }
+#results { width: 1fr; padding: 0 2; scrollbar-size: 1 1; }
+#grid { height: 1fr; min-height: 6; background: #101722; }
+DataTable > .datatable--header { color: #afd2fb; background: #22344b; text-style: bold; }
+DataTable > .datatable--even-row { background: #162232; }
+DataTable > .datatable--cursor { background: #1c5159; }
+#summary { color: #b5cbe4; margin-top: 1; }
+#adc, #repeats { color: #c1d7f0; }
+#repeats.warning { color: #ffda62; text-style: bold; }
+#metrics { color: #9db6d2; margin-bottom: 1; }
+#results.compact .section { margin-bottom: 0; }
+#results.compact #heading { margin-top: 0; }
+#results.compact #summary { margin-top: 0; }
+.stale { opacity: 45%; }
+#status { height: auto; padding: 0 1; color: #ffd28c; background: #243045; }
+#status.error, #feedback { color: #ff9893; }
+Footer { background: #172334; }
+ModalScreen { align: center middle; background: #070e18 70%; }
+.dialog {
+    background: #172334;
+    border: round #53d4bc;
+    width: 72;
+    max-width: 96%;
+    height: auto;
+    max-height: 95%;
+    padding: 0 2;
+}
+#sample { background: #101722; padding: 0 1; }
+#export-actions { dock: bottom; height: auto; background: #172334; }
+#close-help, #progmem { margin: 1 0; }

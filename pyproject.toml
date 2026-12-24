@@ -1,0 +1,34 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ntc-lut-generator"
+version = "1.0.0"
+description = "Generate NTC thermistor ADC lookup tables in C, Python or CSV from datasheet parameters or measurements."
+keywords = ["thermistor", "ntc", "adc", "lookup-table", "embedded"]
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+dependencies = ["numpy>=1.26", "platformdirs>=4.12", "textual>=8.2,<9"]
+
+[project.urls]
+Repository = "https://github.com/franciscoiglesis/ntc-lut-generator"
+Documentation = "https://github.com/franciscoiglesis/ntc-lut-generator/blob/main/docs/usage.md"
+Issues = "https://github.com/franciscoiglesis/ntc-lut-generator/issues"
+
+[project.scripts]
+ntc-lut = "ntc_lut.cli:main"
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "build>=1.2"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ntc_lut"]
+
+[tool.hatch.build.targets.sdist]
+include = ["/src/ntc_lut", "/tests", "/docs", "/README.md", "/CHANGELOG.md", "/LICENSE", "/pyproject.toml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
