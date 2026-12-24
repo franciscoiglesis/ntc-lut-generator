@@ -8,7 +8,9 @@ Download one portable app for your system. Python is included. The calculation, 
 - **Linux x86-64 and ARM64** — Run `chmod +x` on the downloaded file, then run it from a terminal. Requires glibc 2.28+, zlib and an executable temporary directory.
 - **macOS Apple silicon and Intel** — Unzip and open the app to launch Terminal. The app is signed ad hoc without Apple notarization.
 
-The downloads include a new thermistor icon on Windows and macOS, version metadata, `--licenses` and an offline `--self-test`. Compare your download with `SHA256SUMS` before opening it. See the [download guide](https://github.com/franciscoiglesis/ntc-lut-generator/blob/v1.1.0/docs/usage.md#portable-downloads) for commands, security prompts and troubleshooting.
+The downloads include a new thermistor icon on Windows and macOS, version metadata, `--licenses` and an offline `--self-test`. This release also fixes an intermittent error when closing the export dialog after a successful save.
+
+Compare your download with `SHA256SUMS` before opening it. See the [download guide](https://github.com/franciscoiglesis/ntc-lut-generator/blob/v1.1.0/docs/usage.md#portable-downloads) for commands, security prompts and troubleshooting.
 
 ## 1.0.0 — 2026-12-24
 

@@ -29,12 +29,14 @@ def test_tui_export(tmp_path, monkeypatch):
         path = tmp_path / "lut.csv"
         path.write_text("original")
         async with app.run_test(size=(110, 42)) as pilot:
+            workspace = app.screen
             await pilot.pause()
+            await app.workers.wait_for_complete()
             app.query_one("#bits", Input).value = "17"
             await pilot.pause()
             assert app.table is None
             await pilot.press("f2")
-            await pilot.pause()
+            await app.workers.wait_for_complete()
             assert app.table.counts[7] == 65536
             await pilot.resize_terminal(80, 24)
             await pilot.press("f3")
@@ -46,7 +48,9 @@ def test_tui_export(tmp_path, monkeypatch):
             assert field.value == str(documents / "thermistor.py")
             assert not documents.exists()
             await pilot.click("#save")
-            await pilot.pause(0.4)
+            await app.workers.wait_for_complete()
+            await pilot.pause()
+            assert app.screen is workspace
             assert (documents / "thermistor.py").is_file()
 
             await pilot.press("f3")
@@ -61,10 +65,14 @@ def test_tui_export(tmp_path, monkeypatch):
             await pilot.pause()
             assert field.value == str(path)
             await pilot.click("#save")
+            await app.workers.wait_for_complete()
             await pilot.pause()
             assert path.read_text() == "original"
+            assert not app.screen.query_one(".dialog").disabled
             await pilot.pause(0.4)
             await pilot.click("#save")
+            await app.workers.wait_for_complete()
             await pilot.pause()
+            assert app.screen is workspace
             assert "25,65536" in path.read_text()
     asyncio.run(exercise())

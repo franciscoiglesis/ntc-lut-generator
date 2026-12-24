@@ -211,7 +211,8 @@ class Export(ModalScreen):
         path = Path(destination)
         options = self.options()
         self.busy = True
-        self.query_one(".dialog").disabled = True
+        dialog = self.query_one(".dialog")
+        dialog.disabled = True
         try:
             text = await asyncio.to_thread(format_table, self.table, *options)
             if path.expanduser().parent == self.documents and not self.documents.exists():
@@ -226,6 +227,8 @@ class Export(ModalScreen):
         else:
             self.app.notify(f"Saved {path}")
             self.dismiss()
+            return
         finally:
             self.busy = False
-            self.query_one(".dialog").disabled = False
+        # Only a failed save leaves the dialog open for a retry.
+        dialog.disabled = False
