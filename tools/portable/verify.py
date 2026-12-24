@@ -23,7 +23,7 @@ def verify(asset: Path, folder: Path) -> None:
     env = {k: v for k, v in os.environ.items() if not k.startswith(("PYTHON", "VIRTUAL_ENV", "CONDA"))}
     env["PATH"] = str(folder)
     if os.name == "nt":
-        env["PATH"] = str(Path(env["SystemRoot"]) / "System32")
+        env["PATH"] = str(Path(os.environ["SystemRoot"]) / "System32")
 
     def run(*args: str, status: int = 0) -> str:
         result = subprocess.run([binary, *args], cwd=folder, env=env, timeout=45,

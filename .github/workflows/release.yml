@@ -70,9 +70,12 @@ jobs:
         run: |
           docker run --rm -v "$PWD:/work" -w /work -e UV_VERSION -e BUILD_PYTHON \
             quay.io/pypa/${{ matrix.image }} bash -ec '
-              python=/opt/python/cp313-cp313/bin/python
-              "$python" -m pip install "uv==$UV_VERSION"
-              "$python" -m uv run --no-project --isolated --managed-python --python "$BUILD_PYTHON" \
+              # The image interpreter lacks libpython.so. Use it only to bootstrap uv.
+              /opt/python/cp313-cp313/bin/python -m pip install --prefix=/tmp/tools "uv==$UV_VERSION"
+              export PATH="/tmp/tools/bin:$PATH"
+              uv python install --no-bin "$BUILD_PYTHON"
+              runtime=$(uv python find --system --managed-python "$BUILD_PYTHON")
+              uv run --no-project --isolated --python "$runtime" \
                 --with-requirements tools/portable/requirements.txt --with . python tools/portable/build.py
             '
           readelf -d "$ASSET" | grep NEEDED
