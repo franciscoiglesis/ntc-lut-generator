@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "ntc-lut-generator"
-version = "1.1.0"
+version = "1.1.1"
 description = "Generate NTC thermistor ADC lookup tables in C, Python or CSV from datasheet parameters or measurements."
 keywords = ["thermistor", "ntc", "adc", "lookup-table", "embedded"]
 readme = "README.md"

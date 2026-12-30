@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1 — Unreleased
+
+Add licensing details and a disclaimer to the README.
+
 ## 1.1.0 — 2026-12-24
 
 Download one portable app for your system. Python is included. The calculation, command-line options and export formats are unchanged.

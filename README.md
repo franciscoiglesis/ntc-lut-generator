@@ -104,3 +104,22 @@ For development, use Python 3.11 or newer in an activated virtual environment. R
 - [Controls, CLI options, Python export and AVR flash storage](docs/usage.md)
 - [Architecture, development and tests](docs/architecture.md)
 - [Changelog](CHANGELOG.md) and [Apache License 2.0](LICENSE)
+
+## License
+
+Unless otherwise stated, this project is licensed under
+Apache-2.0 for software and firmware, and CERN-OHL-P-2.0
+for hardware designs and associated manufacturing files,
+where applicable.
+
+Third-party materials retain their respective licenses.
+
+## Disclaimer
+
+This project and its accompanying materials are provided “as is”, without warranties of any kind, express or implied, including warranties of accuracy, reliability, safety, or fitness for a particular purpose.
+
+You are responsible for assessing whether the project is suitable for your intended use, testing it under the expected conditions, and putting appropriate safeguards in place. Consider the consequences of failure or misuse, especially where people, property, or data could be at risk.
+
+To the fullest extent permitted by applicable law, the authors and contributors disclaim liability for any loss, injury, or damage arising from the use, misuse, modification, distribution, or inability to use this project or anything derived from it. This includes personal injury, property damage, data loss, and financial loss.
+
+This notice does not modify the applicable license terms, override separate written agreements, or limit any rights or obligations that cannot be waived by law.
